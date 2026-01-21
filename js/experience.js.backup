@@ -1,0 +1,629 @@
+// experience.js - JavaScript spécifique pour la page d'expérience
+
+// Initialisation de l'objet allProjects dans la portée globale
+window.allProjects = {
+    'olympiades-codage': {
+        title: {
+            fr: "Olympiades de Codage 2024",
+            en: "Coding Olympics 2024",
+            ar: "أولمبياد البرمجة 2024"
+        },
+        images: [
+            "img/epi1.jpeg",
+            "img/epi2.jpeg",
+            "img/epi3.jpeg"
+        ],
+        videos: [
+            "video/1205.mp4"
+        ]
+    },
+    'nuit-d-info': {
+        title: {
+            fr: "13ème édition de la Nuit d'Info",
+            en: "13th edition of Nuit d'Info",
+            ar: "النسخة 13 من ليلة المعلومات"
+        },
+        images: [
+            "img/nuit d info1.jpeg",
+            "img/nuit d info2.jpeg",
+            "img/nuit d info3.jpeg",
+            "img/nuit d info4.jpeg",
+            "img/nuit d info5.jpeg",
+            "img/nuit d info6.jpeg"
+        ],
+        videos: [
+            "video/c0ca806b-e92c-488a-ab24-449291918c46.mp4"
+        ]
+    },
+    'menupro': {
+        title: {
+            fr: "MenuPro - Site Vitrine",
+            en: "MenuPro - Showcase Website",
+            ar: "MenuPro - موقع عرض"
+        },
+        videos: [
+            "video/c105.mp4"
+        ]
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Close modal function
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            // Pause video if it's the video modal
+            if (modalId === 'videoModal') {
+                const videoPlayer = document.getElementById('videoPlayer');
+                if (videoPlayer) {
+                    videoPlayer.pause();
+                }
+            }
+            
+            // Hide the modal
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const body = document.body;
+  
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        body.setAttribute("data-theme", newTheme);
+        themeIcon.className = newTheme === "dark" ? "fas fa-moon" : "fas fa-sun";
+        localStorage.setItem("theme", newTheme);
+      });
+    }
+  
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    body.setAttribute("data-theme", savedTheme);
+    if (themeIcon) {
+      themeIcon.className = savedTheme === "dark" ? "fas fa-moon" : "fas fa-sun";
+    }
+  
+    // Language Toggle
+    const languageSelector = document.getElementById("languageSelector");
+  
+    function updateLanguage(lang) {
+      document
+        .querySelectorAll("[data-fr], [data-en], [data-ar]")
+        .forEach((element) => {
+          if (element.hasAttribute(`data-${lang}`)) {
+            if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+              element.placeholder = element.getAttribute(`data-${lang}`);
+            } else {
+              element.textContent = element.getAttribute(`data-${lang}`);
+            }
+          }
+        });
+      body.style.direction = lang === "ar" ? "rtl" : "ltr";
+      localStorage.setItem("language", lang);
+    }
+  
+    if (languageSelector) {
+      languageSelector.addEventListener("change", (e) => {
+        updateLanguage(e.target.value);
+      });
+  
+      const savedLang = localStorage.getItem("language") || "fr";
+      languageSelector.value = savedLang;
+      updateLanguage(savedLang);
+    }
+  
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+    const navMenu = document.querySelector(".nav-menu");
+  
+    if (mobileMenuToggle) {
+      mobileMenuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+    }
+  
+    // Set active class on nav link
+    const currentPath = window.location.pathname.split("/").pop();
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      if (link.getAttribute("href") === currentPath) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  
+    // Données des projets/événements pour la page d'expérience
+    const experienceProjects = {
+      'olympiades-codage': {
+        title: {
+          fr: "Olympiades de Codage 2024",
+          en: "Coding Olympics 2024", 
+          ar: "أولمبياد البرمجة 2024"
+        },
+        images: [
+          "img/epi1.jpeg",
+          "img/epi2.jpeg", 
+          "img/epi3.jpeg"
+        ]
+      },
+      'nuit-d-info': {
+        title: {
+          fr: "13ème édition de la Nuit d'Info",
+          en: "13th edition of Nuit d'Info",
+          ar: "النسخة 13 من ليلة المعلومات"
+        },
+        images: [
+          "img/nuit d info1.jpeg",
+          "img/nuit d info2.jpeg",
+          "img/nuit d info3.jpeg",
+          "img/nuit d info4.jpeg",
+          "img/nuit d info5.jpeg",
+          "img/nuit d info6.jpeg"
+        ],
+        videos: [
+          "video/1205.mp4",
+          "video/c105.mp4"
+        ]
+      },
+      'journee-arsii': {
+        title: {
+          fr: "Journée inspirante ARSII-ISITCom",
+          en: "Inspiring Day ARSII-ISITCom",
+          ar: "يوم ملهم ARSII-ISITCom"
+        },
+        images: [
+          "img/journee1.jpeg",
+          "img/journee2.jpeg",
+          "img/journee3.jpeg", 
+          "img/journee4.jpeg",
+          "img/journee5.jpeg",
+          "img/journee6.jpeg"
+        ],
+        videos: [
+          "video/c0ca806b-e92c-488a-ab24-449291918c46.mp4"
+        ]
+      },
+      'certif-elearning': {
+        certificate: "img/Plateforme E-Learning IA.png"
+      },
+      'certif-menupro': {
+        certificate: "img/MenuPro Certificate.png" // Ajustez le nom si nécessaire
+      }
+    };
+  
+    // Variables globales pour la gestion des modales
+    let currentImageGallery = [];
+    let currentImageIndex = 0;
+  
+    // Fonction pour ouvrir la galerie d'images
+    window.openImageGallery = function(projectId, startIndex = 0, title = "Images") {
+        try {
+            // Handle case where projectId is actually an array of images (for backward compatibility)
+            if (Array.isArray(projectId)) {
+                currentImageGallery = projectId;
+            } else {
+                // Get the project data
+                const allProjects = window.allProjects || {};
+                const project = allProjects[projectId];
+                
+                if (!project || !project.images || !Array.isArray(project.images) || project.images.length === 0) {
+                    console.error('No images found for project:', projectId);
+                    showNotification('Aucune image disponible pour ce projet.', 'info');
+                    return false;
+                }
+                
+                // Filter out any undefined or null image paths
+                currentImageGallery = project.images.filter(img => img);
+                
+                if (currentImageGallery.length === 0) {
+                    showNotification('Aucune image valide trouvée pour ce projet.', 'info');
+                    return false;
+                }
+            }
+            
+            currentImageIndex = Math.max(0, Math.min(startIndex, currentImageGallery.length - 1));
+            
+            const modal = document.getElementById("imageGalleryModal");
+            const galleryImage = document.getElementById("galleryImage");
+            const imageCounter = document.getElementById("imageCounter");
+            const modalTitle = document.getElementById("galleryModalTitle");
+            
+            if (!modal || !galleryImage || !imageCounter) {
+                console.error('Required gallery elements not found');
+                return false;
+            }
+            
+            // Set the modal title if available
+            if (modalTitle && title) {
+                modalTitle.textContent = title;
+            }
+            
+            // Set the image source and counter
+            galleryImage.src = currentImageGallery[currentImageIndex];
+            imageCounter.textContent = `${currentImageIndex + 1} / ${currentImageGallery.length}`;
+            
+            // Show the modal
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+            
+            return true;
+            
+        } catch (error) {
+            console.error('Error in openImageGallery:', error);
+            showNotification('Erreur lors de l\'ouverture de la galerie', 'error');
+            return false;
+        }
+    };
+  
+    // Fonction pour ouvrir une vidéo spécifique (globally accessible)
+    window.openDemo = function(projectId, videoIndex = 0, event) {
+        // Prevent default link behavior and page scroll
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        try {
+            // Make sure allProjects is accessible
+            const allProjects = window.allProjects || {};
+            
+            // Get the project data
+            const project = allProjects[projectId];
+            if (!project || !project.videos || !Array.isArray(project.videos) || !project.videos[videoIndex]) {
+                console.error('Video not found for project:', projectId, 'index:', videoIndex);
+                showNotification('Vidéo non disponible.', 'error');
+                return false;
+            }
+            
+            // Get the video URL and ensure it's a valid path
+            let videoUrl = project.videos[videoIndex];
+            if (!videoUrl) {
+                console.error('Empty video URL for project:', projectId, 'index:', videoIndex);
+                showNotification('URL de la vidéo non valide.', 'error');
+                return false;
+            }
+            
+            // Ensure the video path is correct
+            if (!videoUrl.startsWith('http') && !videoUrl.startsWith('/') && !videoUrl.startsWith('./')) {
+                videoUrl = './' + videoUrl;
+            }
+            
+            // Get the video player and modal elements
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoModal = document.getElementById('videoModal');
+            
+            if (!videoPlayer || !videoModal) {
+                console.error('Video player or modal not found');
+                showNotification('Lecteur vidéo non trouvé', 'error');
+                return false;
+            }
+            
+            // Set the video source
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            videoPlayer.src = videoUrl;
+            videoPlayer.load(); // Force reload the video
+            
+            // Show the modal
+            videoModal.style.display = 'flex'; // Changed to flex for better centering
+            document.body.style.overflow = 'hidden';
+            
+            // Get current language for error messages
+            const currentLang = localStorage.getItem('language') || 'fr';
+            
+            // Try to play the video
+            const playPromise = videoPlayer.play();
+            
+            // Handle autoplay restrictions
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log('Autoplay was prevented:', error);
+                    // The video is loaded but not playing automatically due to browser restrictions
+                    // User will need to click the play button
+                });
+            }
+            
+            // Add event listener for when video ends
+            videoPlayer.onended = function() {
+                // Optionally, you can add code to handle when the video ends
+                console.log('Video playback ended');
+            };
+            
+            // Add error handling for video loading
+            videoPlayer.onerror = function() {
+                console.error('Error loading video:', videoUrl);
+                showNotification('Erreur de chargement de la vidéo', 'error');
+            };
+            
+            return true;
+        } catch (error) {
+            console.error('Error in openDemo:', error);
+            if (videoPlayer) {
+                videoPlayer.pause();
+            }
+            showNotification('Erreur lors de l\'ouverture de la vidéo', 'error');
+            return false;
+        }
+  
+    // Event listeners pour la navigation des images
+    const prevButton = document.getElementById("prevImage");
+    const nextButton = document.getElementById("nextImage");
+    
+    if (prevButton) {
+        prevButton.addEventListener("click", () => changeImage(-1));
+    }
+    
+    if (nextButton) {
+        nextButton.addEventListener("click", () => changeImage(1));
+    }
+    
+    // Add click event listener to close modals when clicking the close button or outside
+    document.addEventListener('click', function(event) {
+        // Close modals when clicking the close button or outside the modal content
+        if (event.target.classList.contains('close') || 
+            event.target === document.getElementById('imageGalleryModal') || 
+            event.target === document.getElementById('videoModal') || 
+            event.target === document.getElementById('certificateModal')) {
+            
+            // Find the closest modal
+            let modal = event.target.closest('.modal');
+            if (!modal && (event.target === document.getElementById('imageGalleryModal') || 
+                          event.target === document.getElementById('videoModal') || 
+                          event.target === document.getElementById('certificateModal'))) {
+                modal = event.target;
+            }
+            
+            if (modal) {
+                // Pause video if it's the video modal
+                if (modal.id === 'videoModal') {
+                    const videoPlayer = document.getElementById('videoPlayer');
+                    if (videoPlayer) {
+                        videoPlayer.pause();
+                    }
+                }
+                
+                // Hide the modal
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                
+                // Stop event propagation
+                event.stopPropagation();
+            }
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (modal.style.display === 'block' || modal.style.display === 'flex') {
+                    // Pause video if it's the video modal
+                    if (modal.id === 'videoModal') {
+                        const videoPlayer = document.getElementById('videoPlayer');
+                        if (videoPlayer) {
+                            videoPlayer.pause();
+                        }
+                    }
+                    
+                    // Hide the modal
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+    });
+    
+    // Prevent modal from closing when clicking inside the modal content
+    document.querySelectorAll('.modal-content, .image-gallery-modal, .video-modal-content, .demo-modal').forEach(modalContent => {
+        modalContent.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    });
+    
+    // Add event listeners for close buttons
+    document.addEventListener('click', function(event) {
+        // Close modals when clicking the close button or outside the modal content
+        if (event.target.classList.contains('close') || 
+            event.target === document.getElementById('imageGalleryModal') || 
+            event.target === document.getElementById('videoModal') || 
+            event.target === document.getElementById('certificateModal')) {
+            
+            // Find the closest modal and hide it
+            let modal = event.target.closest('.modal');
+            if (!modal && (event.target === document.getElementById('imageGalleryModal') || 
+                          event.target === document.getElementById('videoModal') || 
+                          event.target === document.getElementById('certificateModal'))) {
+                modal = event.target;
+            }
+            
+            if (modal) {
+                // Pause video if it's the video modal
+                if (modal.id === 'videoModal') {
+                    const videoPlayer = document.getElementById('videoPlayer');
+                    if (videoPlayer) {
+                        videoPlayer.pause();
+                    }
+                }
+                
+                // Hide the modal
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                
+                // Stop event propagation
+                event.stopPropagation();
+            }
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (modal.style.display === 'block' || modal.style.display === 'flex') {
+                    // Pause video if it's the video modal
+                    if (modal.id === 'videoModal') {
+                        const videoPlayer = document.getElementById('videoPlayer');
+                        if (videoPlayer) {
+                            videoPlayer.pause();
+                        }
+                    }
+                    
+                    // Hide the modal
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+    });
+    
+    // Prevent modal from closing when clicking inside the modal content
+    document.querySelectorAll('.modal-content, .image-gallery-modal, .video-modal-content, .demo-modal').forEach(modalContent => {
+        modalContent.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    });
+});
+
+// Gestion des certificats
+document.querySelectorAll(".view-certificate-btn").forEach(button => {
+    button.addEventListener("click", function(e) {
+        e.preventDefault();
+        const certId = this.getAttribute("data-certificate-id");
+        const project = experienceProjects[certId];
+        
+        if (project && project.certificate) {
+          const modal = document.getElementById("certificateModal");
+          const certImage = document.getElementById("certificateImage");
+          
+          certImage.src = project.certificate;
+          modal.style.display = "block";
+          document.body.style.overflow = "hidden";
+        } else {
+          showNotification('Certificat non disponible.', 'error');
+        }
+      });
+    });
+  
+    // Intersection Observer pour les animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+  
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, observerOptions);
+  
+    document.querySelectorAll(".fade-in, .fade-in-up").forEach((el) => {
+      observer.observe(el);
+    });
+  
+    // Fonction pour afficher les notifications
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.textContent = message;
+      
+      notification.style.position = 'fixed';
+      notification.style.top = '20px';
+      notification.style.right = '20px';
+      notification.style.padding = '15px 25px';
+      notification.style.borderRadius = '4px';
+      notification.style.color = 'white';
+      notification.style.zIndex = '1000';
+      notification.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+      notification.style.transform = 'translateX(120%)';
+      notification.style.transition = 'transform 0.3s ease-in-out';
+      
+      if (type === 'success') {
+        notification.style.background = '#4CAF50';
+      } else if (type === 'error') {
+        notification.style.background = '#f44336';
+      } else {
+        notification.style.background = '#2196F3';
+      }
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 100);
+      
+      setTimeout(() => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => {
+          notification.remove();
+        }, 300);
+      }, 5000);
+    }
+  
+    // Smooth scrolling pour les ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId !== '#') {
+          e.preventDefault();
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+
+    // Handle gallery clicks
+    document.querySelectorAll('.event-mini-gallery').forEach(gallery => {
+      gallery.addEventListener('click', function(e) {
+        e.preventDefault();
+        const projectId = this.getAttribute('data-project-id');
+        if (projectId) {
+          const allProjects = window.allProjects || {};
+          const project = allProjects[projectId];
+          if (project && project.images && project.images.length > 0) {
+            const currentLang = localStorage.getItem('language') || 'fr';
+            const title = project.title ? (project.title[currentLang] || project.title.fr || 'Images') : 'Images';
+            openImageGallery(project.images, 0, title);
+          } else {
+            showNotification('Aucune image disponible pour ce projet.', 'info');
+          }
+        }
+      });
+    });
+
+    // Event listeners pour les ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId.length > 1) {
+          try {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              e.preventDefault();
+              targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+              if (navMenu) {
+                navMenu.classList.remove('active');
+              }
+            }
+          } catch (error) {
+            console.error('Erreur lors du scroll:', error);
+          }
+        }
+      });
+    });
+  });
+});

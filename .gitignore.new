@@ -1,0 +1,8 @@
+# Ignorer tous les fichiers vidéo
+*.mp4
+*.mov
+*.avi
+
+# Dossiers à ignorer
+video/
+PROJETS/*/
