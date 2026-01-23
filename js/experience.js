@@ -11,12 +11,13 @@ const experienceData = {
             ar: "بصفتي نائبة رئيس نادي AUF Isitcom for All، أساهم بنشاط في تعزيز التعلم الشامل والعمل التعاوني. ينظم نادينا، التابع للوكالة الجامعية للفرونكوفونية، ورش عمل بانتظام في مختلف المجالات التكنولوجية مثل الذكاء الاصطناعي وتطوير الويب وغيرها الكثير. كما نقدم فرصًا للتدريب والتطوير المهني لأعضائنا."
         },
         screenshots: [
-            "img/vice_president/556514706_1332416631809165_6239330713364296049_n.jpg",
-            "img/vice_president/556962358_1332417188475776_6382372038900548495_n.jpg",
-            "img/vice_president/557079584_1332417668475728_5480469938335130756_n.jpg",
-            "img/vice_president/557720966_1338885167828978_8212736595832953284_n.jpg",
-            "img/vice_president/557862239_1338885087828986_3682230114382705739_n.jpg",
-            "img/vice_president/558979199_1332417798475715_1896150508423628822_n.jpg"
+            "https://lh3.googleusercontent.com/d/1g985naiWoH1RbQmXFF1gIiM0zj5TeuzW=w800",
+            "https://lh3.googleusercontent.com/d/1OuBfLiAj4y5oOqU6iaIhLmctoO1Ojs3H=w800",
+            "https://lh3.googleusercontent.com/d/1nY_SQ2uc4LLmzkiewMzUSQmh__v_5Unl=w800",
+            "https://lh3.googleusercontent.com/d/1kM-04_sNhhJykYsmkX4EJ-yzqGq3-ZaS=w800",
+            "https://lh3.googleusercontent.com/d/11_16Qhff_IFqCSNj4WX1TiVfZSZr3l6Y=w800",
+            "https://lh3.googleusercontent.com/d/1ZuIpOHES37KNTagrRnLb3963sGXYNJdQ=w800"
+
         ],
         demoUrl: null,
         demoType: null
@@ -40,23 +41,7 @@ const experienceData = {
             ar: "تطوير منصة ذكية متعددة المستخدمين (مدير عام، مدير، معلم، طالب) مع لوحات تحكم مخصصة. دمج الذكاء الاصطناعي عبر \n                    واجهة برمجة تطبيقات Gemini لروبوت الدردشة التعليمي وتحليل السيرة الذاتية باستخدام واجهة برمجة تطبيقات OCR. تنفيذ مؤتمرات الفيديو BigBlueButton، نظام المراسلة WebSocket، وأمان JWT. التقنيات: Angular، Spring Boot، JPA/Hibernate، MySQL، توثيق API باستخدام Swagger، اختبارات Postman."
         },
         screenshots: [
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174147.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174212.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174232.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174255.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174313.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174330.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174343.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174404.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174425.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174449.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174504.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174523.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174538.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174553.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174611.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174625.png",
-            "PROJETS/plateforme elearning/Screenshot 2025-08-28 174639.png"
+
         ]
     },
     'certif-elearning': {
@@ -71,7 +56,8 @@ const experienceData = {
             ar: "شهادة تدريب في ARSII لتطوير منصة تعليم ذكية متعددة المستخدمين مع دمج الذكاء الاصطناعي، مؤتمرات الفيديو ونظام المراسلة الفورية."
         },
         screenshots: [
-            "img/arsiicertif.jpeg" // Updated to arsiicertif.jpeg
+            "https://drive.google.com/thumbnail?id=1Ud-Lli7uBKFZ33bgzx05ZGOBgUt52j3c&sz=w500"
+
         ]
     },
     'certif-menupro': {
@@ -86,7 +72,8 @@ const experienceData = {
             ar: "شهادة تدريب في Visto Consulting لتطوير موقع عرض لتطبيق MenuPro، بما في ذلك إنشاء النماذج الأولية والرسوم البيانية UML، وكذلك تطوير الواجهة الأمامية باستخدام ReactJS."
         },
         screenshots: [
-            "img/vistocertif.jpeg" // Updated to vistocertif.jpeg
+            "https://drive.google.com/thumbnail?id=1sWIZcgpvY7DU3tskBNorlkkcysyOmsJ-&sz=w500"
+
         ]
     },
     'olympiades-codage': {
@@ -101,11 +88,12 @@ const experienceData = {
             ar: "أولمبياد البرمجة 2024، الذي نظمه GDG في كلية EPI الرقمية، كان حدثًا استثنائيًا أقيم في 19 أكتوبر. شارك أكثر من 30 فريقًا من جامعات مختلفة في جميع أنحاء تونس في تحديات مثيرة، واختبروا مهاراتنا في الخوارزميات، وهياكل البيانات، والذكاء الاصطناعي، ولينكس. كان يومًا مليئًا بالابتكار والتعلم وروح الزمالة. نحن فخورون للغاية بأداء فريقنا، وشكر كبير لزملائي الرائعين، كركيني فارس ورنيم غريب، على تفانيهم وعملهم الجماعي! نتطلع إلى اغتنام المزيد من الفرص للتعاون والتقدم!"
         },
         screenshots: [
-            "img/epi1.jpeg",
-            "img/epi2.jpeg",
-            "img/epi3.jpeg"
+            "https://lh3.googleusercontent.com/d/1B7ZZsFmEIBCa7lzgb7vuZvd_B83ZLqX6=w800",
+            "https://lh3.googleusercontent.com/d/17AxWfIBanCzjJJ2xvR4IfbxlpMLA7ixy=w800",
+            "https://lh3.googleusercontent.com/d/1eouGa26EeFnWWNHxQSBik3JeHZGuPhuS=w800"
         ],
-        demoUrl: null, // No video demo for this one
+        demoUrl: null,
+
         demoType: null,
     },
     'nuit-d-info': {
@@ -120,19 +108,20 @@ const experienceData = {
             ar: "تشرفت بالمشاركة في الدورة 13 من ليلة المعلومات، حدث رائع نظم في ISITCom! عملت طوال الليل مع فريقي هاشيرا، حيث واجهنا تحديات تقنية واختبرنا مهاراتنا. كانت تجربة غنية ومحفزة، حيث كانت روح التعاون مفتاح نجاحنا. شكر كبير للفريق المنظم على احترافيتهم وإدارتهم الممتازة للحدث! كان دعمهم أساسيًا لسير كل شيء بسلاسة. أود أيضًا أن أشكر فريقي هاشيرا على التزامهم وعملهم الجاد. معًا، تعلمنا الكثير وتعلمنا الكثير وتجاوزنا هذا التحدي بتصميم. أتطلع إلى مواجهة تحديات جديدة ومواصلة النمو!"
         },
         screenshots: [
-            "img/nuit d info1.jpeg",
-            "img/nuit d info2.jpeg",
-            "img/nuit d info3.jpeg",
-            "img/nuit d info4.jpeg",
-            "img/nuit d info5.jpeg",
-            "img/nuit d info6.jpeg"
+            "https://lh3.googleusercontent.com/d/15OCsQoK4gHbErVt_h1WmizP5gIOgfBY7=w800",
+            "https://lh3.googleusercontent.com/d/1FQaTxfRn84dVoNcqul8IPRr-XiY3XNhE=w800",
+            "https://lh3.googleusercontent.com/d/181GrFIPB0TwR6GIkXK7LHwFT4TZfQPLP=w800",
+            "https://lh3.googleusercontent.com/d/1SgrYAEjzk552g8cH8QzbwUSg4ZlXExDP=w800",
+            "https://lh3.googleusercontent.com/d/13oJUQczFWqTsspRPcImS3mSm5WL8j7Zi=w800",
+            "https://lh3.googleusercontent.com/d/1KAc5UI67MB2nMmYIqzsiT7A-w41YKdXP=w800"
         ],
-        demoUrl: 'video/1205.mp4', // Using the first video as default demo
+        demoUrl: 'https://drive.google.com/uc?export=download&id=1Ljo-rJ-a2qLt3a884BCqfzdreAi4o2e6', // Using the first video as default demo
         demoType: 'video',
         allVideos: [
-            'video/1205.mp4',
-            'video/c105.mp4',
-            'video/c0ca806b-e92c-488a-ab24-449291918c46.mp4'
+            'https://drive.google.com/file/d/1Ljo-rJ-a2qLt3a884BCqfzdreAi4o2e6/preview',
+            'https://drive.google.com/file/d/1bP-W_opCuwtbMaTUjP7B78xQgIPvy49h/preview',
+            'https://drive.google.com/file/d/1TL5CCjv4GTuq_QQFVVbNQr4IAQeO3sGp/preview'
+
         ] // Store all videos if there are multiple
     },
     'journee-arsii': {
@@ -147,17 +136,18 @@ const experienceData = {
             ar: "يا له من يوم ملهم نظمه ARSII-ISITCom! كعضو في الفريق المنظم، بذلنا قصارى جهدنا لضمان نجاح هذا اليوم. قمنا بتنظيم ورشتي عمل استثنائيتين مع مدربين رائعين: إنشاء محفظة مهنية - مساعدة المشاركين على إبراز مهاراتهم وإنشاء محافظ عمل مثيرة للإعجاب (بقيادة أسامة تواتي). التفكير الإبداعي وحل المشكلات - تحفيز التفكير الابتكاري لحل التحديات بفعالية (بقيادة سوسن حاج عمر). شكر كبير للفريق المنظم بأكمله على احترافيتهم والتزامه الذي لا يتزعزع. بفضل تعاوننا وعملنا الجماعي، كان هذا الحدث نجاحًا حقيقيًا! شكر كبير لجميع المشاركين على حماسهم ومشاركتهم!"
         },
         screenshots: [
-            "img/journee1.jpeg",
-            "img/journee2.jpeg",
-            "img/journee3.jpeg",
-            "img/journee4.jpeg",
-            "img/journee5.jpeg",
-            "img/journee6.jpeg"
+            "https://lh3.googleusercontent.com/d/1YfqjnwgAqEZUrgUIXlhrBgRaHuz29X7k=w800",
+            "https://lh3.googleusercontent.com/d/1UvoVP7xQu0ZmlvgKtC7ew2q9hldmkMpZ=w800",
+            "https://lh3.googleusercontent.com/d/1PmjZ0HITrELHllIN4d5A2nHPi_kCOEOE=w800",
+            "https://lh3.googleusercontent.com/d/1irvGfymwanhjKjAOZyDWF3cxozILw_Zv=w800",
+            "https://lh3.googleusercontent.com/d/1sPNPsOLXtlUhWi6HASU8blkXo4wxUzag=w800",
+            "https://lh3.googleusercontent.com/d/1YZ-qGwrlSwGWa0FXHNDKlMVdJGc9fZQG=w800"
         ],
-        demoUrl: 'video/c0ca806b-e92c-488a-ab24-449291918c46.mp4', // Using the first video as default demo
+        demoUrl: 'https://drive.google.com/file/d/1TL5CCjv4GTuq_QQFVVbNQr4IAQeO3sGp/preview', // Using the first video as default demo
         demoType: 'video',
         allVideos: [
-            'video/c0ca806b-e92c-488a-ab24-449291918c46.mp4'
+            'https://drive.google.com/file/d/1TL5CCjv4GTuq_QQFVVbNQr4IAQeO3sGp/preview'
+
         ] // Store all videos if there are multiple
     }
 };
