@@ -118,8 +118,15 @@ document.addEventListener("DOMContentLoaded", function () {
   
   // Certificats data (moved from experience.js)
   const certificateData = {
-    'certif-elearning': 'certif/attestation Arsii.pdf',
-    'certif-menupro': 'certif/attestation Visto.pdf'
+    'certif-elearning': {
+      image: 'https://drive.google.com/thumbnail?id=1Ud-Lli7uBKFZ33bgzx05ZGOBgUt52j3c&sz=w500',
+      title: { fr: 'Certificat de Stage - Plateforme E-Learning', en: 'Internship Certificate - E-Learning Platform', ar: 'شهادة تدريب - منصة تعليم إلكتروني' }
+    },
+    'certif-menupro': {
+      image: 'https://drive.google.com/thumbnail?id=1sWIZcgpvY7DU3tskBNorlkkcysyOmsJ-&sz=w500',
+      title: { fr: 'Certificat de Stage - MenuPro', en: 'Internship Certificate - MenuPro', ar: 'شهادة تدريب - MenuPro' }
+    }
+
   };
 
   // Gestion des certificats (moved from experience.js)
@@ -127,10 +134,15 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function(e) {
       e.preventDefault();
       const certId = this.getAttribute("data-certificate-id");
-      const certPath = certificateData[certId];
+
+      const certData = certificateData[certId];
       
-      if (certPath) {
-          window.open(certPath, '_blank');
+      if (certData && certData.image) {
+          // Display certificate as image in gallery
+          const currentLang = localStorage.getItem('language') || 'fr';
+          const title = certData.title ? certData.title[currentLang] : 'Certificat';
+          window.openImageGallery([certData.image], 0, title);
+
       } else {
           showNotification('Certificat non disponible.', 'error');
       }
@@ -187,26 +199,31 @@ document.addEventListener("DOMContentLoaded", function () {
       demoContainer.innerHTML = '';
 
       if (demoType === 'video') {
-          // Check if it's a Google Drive URL
+          // Handle video playback for Google Drive and regular URLs
           if (actualDemoUrl.includes('drive.google.com')) {
+              // For Google Drive /preview URLs, use an iframe
+
               const iframeElement = document.createElement('iframe');
               iframeElement.src = actualDemoUrl;
               iframeElement.style.width = '100%';
               iframeElement.style.height = '100%';
+              iframeElement.style.minHeight = '600px';
+
               iframeElement.style.border = 'none';
               iframeElement.setAttribute('allowfullscreen', '');
               iframeElement.setAttribute('allow', 'autoplay');
               demoContainer.appendChild(iframeElement);
           } else {
+              // For non-Google Drive URLs, use HTML5 video player
               const videoElement = document.createElement('video');
-              videoElement.src = actualDemoUrl;
               videoElement.controls = true;
-              videoElement.autoplay = true;
-              videoElement.loop = true;
-              videoElement.muted = true;
+              videoElement.autoplay = false;
               videoElement.style.width = '100%';
               videoElement.style.height = '100%';
+              videoElement.style.maxHeight = '600px';
               videoElement.style.objectFit = 'contain';
+              videoElement.src = actualDemoUrl;
+
               demoContainer.appendChild(videoElement);
           }
       } else if (demoType === 'iframe') {
