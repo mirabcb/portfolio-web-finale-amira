@@ -641,7 +641,7 @@ if (contactForm) {
     };
     
     console.log("📝 Paramètres du formulaire:", templateParams);
-    console.log("🔧 Service ID: service_57d8vqn");
+    console.log("🔧 Service ID: service_xiln5qq");
     console.log("📄 Template ID: template_ggshlnc");
     
     // Validation basique
@@ -655,7 +655,7 @@ if (contactForm) {
     }
     
     // Envoyer l'email
-    emailjs.send('service_57d8vqn', 'template_ggshlnc', templateParams)
+    emailjs.send('service_xiln5qq', 'template_ggshlnc', templateParams)
       .then(function(response) {
         console.log('✅ SUCCESS!', response.status, response.text);
         console.log('📬 Email envoyé avec succès à amirabencheikhbelkacem@gmail.com');
@@ -685,7 +685,7 @@ if (contactForm) {
             break;
           case 404:
             errorMessage = 'Service ou template introuvable.';
-            debugInfo = 'Vérifiez service_57d8vqn et template_ggshlnc sur dashboard.emailjs.com';
+            debugInfo = 'Vérifiez service_xiln5qq et template_ggshlnc sur dashboard.emailjs.com';
             break;
           default:
             errorMessage = `Erreur ${error.status}: ${error.text}`;
